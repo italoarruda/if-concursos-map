@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const concursosRouter = require('./routes/concursos');
+const campusesRouter = require('./routes/campuses');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,6 +15,7 @@ app.use(express.static(path.join(__dirname, '../../frontend/public')));
 
 // API routes
 app.use('/api/concursos', concursosRouter);
+app.use('/api/campuses', campusesRouter);
 
 app.get('/health', (req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
 

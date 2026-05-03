@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mapa de Concursos - Institutos Federais | Professor</title>
+  <title>Mapa de Concursos — Institutos Federais | Professor</title>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
@@ -54,9 +54,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,.25);
       z-index: 1000;
     }
-
     .header-brand { display: flex; align-items: center; gap: 10px; }
-
     .header-brand .logo {
       width: 32px; height: 32px;
       background: var(--primary-light);
@@ -64,114 +62,101 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 18px;
     }
-
     .header-brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -.3px; }
     .header-brand span { font-size: 12px; opacity: .7; display: block; margin-top: 1px; }
-    .header-meta { display: flex; align-items: center; gap: 12px; font-size: 13px; opacity: .85; }
+    .header-meta { display: flex; align-items: center; gap: 14px; font-size: 13px; opacity: .85; }
     #last-update { font-size: 11px; opacity: .6; }
+
+    /* campus toggle in header */
+    .toggle-campuses {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    .toggle-campuses:hover { background: rgba(255,255,255,.2); }
+    .toggle-campuses.active { background: rgba(255,255,255,.25); border-color: rgba(255,255,255,.5); }
+    .toggle-campuses .dot { width: 7px; height: 7px; border-radius: 50%; background: #7dd3fc; }
 
     /* ── Layout ── */
     .app-body { flex: 1; display: flex; overflow: hidden; }
 
     /* ── Sidebar ── */
     #sidebar {
-      width: 340px;
-      flex-shrink: 0;
+      width: 340px; flex-shrink: 0;
       background: var(--surface);
       border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
       overflow: hidden;
     }
-
     .sidebar-header { padding: 14px 16px; border-bottom: 1px solid var(--border); }
 
     /* ── Filters ── */
     .filters { display: flex; flex-direction: column; gap: 8px; }
-
     .filter-row { display: flex; gap: 5px; flex-wrap: wrap; }
 
     .filter-btn {
-      flex: 1;
-      min-width: 70px;
+      flex: 1; min-width: 70px;
       padding: 6px 8px;
       border: 2px solid transparent;
       border-radius: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all .15s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--bg);
-      color: var(--text-muted);
+      font-size: 11px; font-weight: 600;
+      cursor: pointer; transition: all .15s;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      background: var(--bg); color: var(--text-muted);
       white-space: nowrap;
     }
-
     .filter-btn .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-    .filter-btn[data-status="Inscrições abertas"] .dot { background: var(--green); }
-    .filter-btn[data-status="Edital em breve"] .dot { background: var(--yellow); }
+    .filter-btn[data-status="Inscrições abertas"]   .dot { background: var(--green); }
+    .filter-btn[data-status="Edital em breve"]       .dot { background: var(--yellow); }
     .filter-btn[data-status="Inscrições encerradas"] .dot { background: var(--red); }
-    .filter-btn[data-status="Concluído"] .dot { background: var(--gray); }
-    .filter-btn[data-status="Sem concurso"] .dot { background: var(--silver); border: 1px solid #aaa; }
+    .filter-btn[data-status="Concluído"]             .dot { background: var(--gray); }
+    .filter-btn[data-status="Sem concurso"]          .dot { background: var(--silver); border: 1px solid #aaa; }
 
-    .filter-btn.active[data-status="Inscrições abertas"]    { background: var(--green-light); border-color: var(--green); color: #15803d; }
-    .filter-btn.active[data-status="Edital em breve"]        { background: var(--yellow-light); border-color: var(--yellow); color: #92400e; }
-    .filter-btn.active[data-status="Inscrições encerradas"]  { background: var(--red-light); border-color: var(--red); color: #991b1b; }
-    .filter-btn.active[data-status="Concluído"]              { background: var(--gray-light); border-color: var(--gray); color: #334155; }
-    .filter-btn.active[data-status="Sem concurso"]           { background: #f8fafc; border-color: var(--silver); color: var(--text-muted); }
+    .filter-btn.active[data-status="Inscrições abertas"]   { background: var(--green-light); border-color: var(--green); color: #15803d; }
+    .filter-btn.active[data-status="Edital em breve"]       { background: var(--yellow-light); border-color: var(--yellow); color: #92400e; }
+    .filter-btn.active[data-status="Inscrições encerradas"] { background: var(--red-light); border-color: var(--red); color: #991b1b; }
+    .filter-btn.active[data-status="Concluído"]             { background: var(--gray-light); border-color: var(--gray); color: #334155; }
+    .filter-btn.active[data-status="Sem concurso"]          { background: #f8fafc; border-color: var(--silver); color: var(--text-muted); }
 
     .search-input {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      outline: none;
-      transition: border-color .15s;
+      width: 100%; padding: 8px 12px;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 13px; outline: none; transition: border-color .15s;
     }
     .search-input:focus { border-color: var(--primary-light); }
 
     /* ── Stats bar ── */
     .stats-bar {
-      padding: 8px 16px;
-      font-size: 12px;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 8px 16px; font-size: 12px;
+      color: var(--text-muted); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
       flex-shrink: 0;
     }
     .stats-bar strong { color: var(--text); }
 
     /* ── Card list ── */
     #card-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      flex: 1; overflow-y: auto; padding: 10px;
+      display: flex; flex-direction: column; gap: 7px;
     }
 
     /* ── Card ── */
     .card {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: all .15s;
+      border-radius: 12px; padding: 12px 14px;
+      cursor: pointer; transition: all .15s;
       border-left-width: 4px;
     }
-
     .card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.08); transform: translateY(-1px); }
     .card.active { box-shadow: 0 0 0 2px var(--primary-light); }
-
     .card[data-status="Inscrições abertas"]   { border-left-color: var(--green); }
     .card[data-status="Edital em breve"]       { border-left-color: var(--yellow); }
     .card[data-status="Inscrições encerradas"] { border-left-color: var(--red); }
@@ -179,246 +164,112 @@
     .card[data-status="Sem concurso"]          { border-left-color: var(--silver); opacity: .75; }
 
     .card-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 7px;
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 8px; margin-bottom: 7px;
     }
-
     .card-sigla {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--primary);
-      background: #e0e7ff;
-      padding: 2px 7px;
-      border-radius: 5px;
-      white-space: nowrap;
+      font-size: 10px; font-weight: 800;
+      color: var(--primary); background: #e0e7ff;
+      padding: 2px 7px; border-radius: 5px; white-space: nowrap;
     }
+    .card-title { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; flex: 1; }
 
-    .card-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.3;
-      flex: 1;
-    }
-
-    /* ── Badges ── */
-    .badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
+    .badge { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 20px; white-space: nowrap; }
     .badge-green  { background: var(--green-light);  color: #15803d; }
     .badge-yellow { background: var(--yellow-light); color: #92400e; }
     .badge-red    { background: var(--red-light);    color: #991b1b; }
     .badge-gray   { background: var(--gray-light);   color: #475569; }
     .badge-silver { background: #f1f5f9;             color: #94a3b8; }
 
-    .card-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      margin-top: 5px;
-    }
-
-    .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
+    .card-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 5px; }
+    .meta-item { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); }
     .meta-homologacao {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #475569;
-      background: var(--gray-light);
-      padding: 4px 8px;
-      border-radius: 6px;
-      margin-top: 4px;
+      grid-column: 1 / -1; display: flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 600; color: #475569;
+      background: var(--gray-light); padding: 4px 8px; border-radius: 6px; margin-top: 4px;
     }
-
-    .card-areas {
-      margin-top: 7px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3px;
-    }
-
-    .area-tag {
-      font-size: 10px;
-      background: #f1f5f9;
-      color: var(--text-muted);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .card-footer {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .btn-edital {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--primary-light);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
+    .card-areas { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 3px; }
+    .area-tag { font-size: 10px; background: #f1f5f9; color: var(--text-muted); padding: 2px 6px; border-radius: 4px; }
+    .card-footer { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .btn-edital { font-size: 11px; font-weight: 600; color: var(--primary-light); text-decoration: none; display: flex; align-items: center; gap: 3px; }
     .btn-edital:hover { text-decoration: underline; }
 
-    .no-results {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
+    .no-results { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
 
     /* ── Map ── */
     #map { flex: 1; z-index: 1; }
+
+    /* Disable default gray outside bounds */
+    .leaflet-container { background: #a8d5e8; }
 
     /* ── Popup ── */
     .leaflet-popup-content-wrapper {
       border-radius: 12px !important;
       box-shadow: 0 8px 32px rgba(0,0,0,.18) !important;
-      padding: 0 !important;
-      overflow: hidden;
+      padding: 0 !important; overflow: hidden;
     }
-    .leaflet-popup-content { margin: 0 !important; width: 280px !important; }
+    .leaflet-popup-content { margin: 0 !important; width: 260px !important; }
 
-    .popup-card { padding: 15px; }
-
+    .popup-card { padding: 14px; }
     .popup-header { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
-
     .popup-sigla {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--primary);
-      background: #e0e7ff;
-      padding: 3px 8px;
-      border-radius: 5px;
-      white-space: nowrap;
+      font-size: 11px; font-weight: 800; color: var(--primary);
+      background: #e0e7ff; padding: 3px 8px; border-radius: 5px; white-space: nowrap;
     }
-
     .popup-nome { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
-
     .popup-divider { height: 1px; background: var(--border); margin: 9px 0; }
-
-    .popup-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-
-    .popup-field label {
-      display: block;
-      font-size: 9px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
+    .popup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+    .popup-field label { display: block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-muted); margin-bottom: 2px; }
     .popup-field span { font-size: 12px; font-weight: 600; color: var(--text); }
-
     .popup-homologacao {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--gray-light);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      font-size: 12px;
+      display: flex; align-items: center; gap: 6px;
+      background: var(--gray-light); border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 10px; font-size: 12px;
     }
-    .popup-homologacao .icon { font-size: 16px; }
-    .popup-homologacao .label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .popup-homologacao .icon { font-size: 15px; }
+    .popup-homologacao .label { font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
     .popup-homologacao .value { font-size: 13px; font-weight: 700; color: #1e293b; }
-
-    .popup-sem-concurso {
-      text-align: center;
-      padding: 12px 0 8px;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
+    .popup-sem-concurso { text-align: center; padding: 12px 0 8px; color: var(--text-muted); font-size: 12px; }
     .popup-areas { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
-
     .popup-actions { display: flex; gap: 8px; }
-
     .popup-btn {
-      flex: 1;
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: opacity .15s;
+      flex: 1; padding: 8px; border-radius: 8px;
+      font-size: 12px; font-weight: 600; text-align: center;
+      text-decoration: none; cursor: pointer; border: none; transition: opacity .15s;
     }
     .popup-btn:hover { opacity: .85; }
     .popup-btn-primary { background: var(--primary); color: #fff; }
     .popup-btn-gray    { background: var(--gray-light); color: #475569; border: 1.5px solid var(--gray); }
 
+    /* Campus popup — smaller */
+    .campus-popup { padding: 12px; }
+    .campus-popup-header { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+    .campus-popup-sigla {
+      font-size: 9px; font-weight: 800; color: var(--primary);
+      background: #e0e7ff; padding: 2px 6px; border-radius: 4px;
+    }
+    .campus-popup-nome { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .campus-popup-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+    .campus-popup-status { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+
     /* ── Legend ── */
     .map-legend {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 11px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 13px; font-size: 11px;
       box-shadow: 0 2px 8px rgba(0,0,0,.08);
     }
-    .map-legend h4 {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-bottom: 7px;
-    }
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 4px;
-      font-size: 11px;
-      color: var(--text);
-    }
-    .legend-dot {
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 2px solid rgba(0,0,0,.12);
-    }
+    .map-legend h4 { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 7px; }
+    .legend-item { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 11px; color: var(--text); }
+    .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(0,0,0,.12); }
+    .legend-small-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,.15); }
+    .legend-divider { height: 1px; background: var(--border); margin: 6px 0; }
 
     /* ── Loading ── */
     #loading {
-      position: absolute;
-      top: 56px; left: 0; right: 0; bottom: 0;
+      position: absolute; top: 56px; left: 0; right: 0; bottom: 0;
       background: rgba(248,250,252,.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      flex-direction: column;
-      gap: 12px;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2000; flex-direction: column; gap: 12px;
       backdrop-filter: blur(2px);
     }
     .spinner {
@@ -436,6 +287,7 @@
       #sidebar { width: 100%; height: 45vh; border-right: none; border-bottom: 1px solid var(--border); }
       .app-body { flex-direction: column; }
       #map { height: 55vh; }
+      .toggle-campuses span { display: none; }
     }
   </style>
 </head>
@@ -450,13 +302,17 @@
     </div>
   </div>
   <div class="header-meta">
+    <button id="toggle-campuses-btn" class="toggle-campuses" title="Mostrar/ocultar campi">
+      <span class="dot"></span>
+      <span>Campi</span>
+    </button>
     <span id="last-update">Carregando...</span>
   </div>
 </header>
 
 <div id="loading">
   <div class="spinner"></div>
-  <p>Carregando todos os Institutos Federais...</p>
+  <p>Carregando mapa de Institutos Federais...</p>
 </div>
 
 <div class="app-body">
@@ -464,35 +320,20 @@
     <div class="sidebar-header">
       <div class="filters">
         <div class="filter-row">
-          <button class="filter-btn active" data-status="Inscrições abertas">
-            <span class="dot"></span> Abertas
-          </button>
-          <button class="filter-btn active" data-status="Edital em breve">
-            <span class="dot"></span> Em breve
-          </button>
-          <button class="filter-btn active" data-status="Inscrições encerradas">
-            <span class="dot"></span> Encerradas
-          </button>
+          <button class="filter-btn active" data-status="Inscrições abertas"><span class="dot"></span> Abertas</button>
+          <button class="filter-btn active" data-status="Edital em breve"><span class="dot"></span> Em breve</button>
+          <button class="filter-btn active" data-status="Inscrições encerradas"><span class="dot"></span> Encerradas</button>
         </div>
         <div class="filter-row">
-          <button class="filter-btn active" data-status="Concluído">
-            <span class="dot"></span> Concluído
-          </button>
-          <button class="filter-btn active" data-status="Sem concurso">
-            <span class="dot"></span> Sem concurso
-          </button>
+          <button class="filter-btn active" data-status="Concluído"><span class="dot"></span> Concluído</button>
+          <button class="filter-btn active" data-status="Sem concurso"><span class="dot"></span> Sem concurso</button>
         </div>
-        <input
-          type="text"
-          id="search-input"
-          class="search-input"
-          placeholder="Buscar por IF, estado, área..."
-        />
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar por IF, estado, área..." />
       </div>
     </div>
 
     <div class="stats-bar">
-      <span><strong id="count-visible">0</strong> IFs exibidos</span>
+      <span><strong id="count-visible">0</strong> IFs · <span id="count-campuses">0</span> campi</span>
       <span id="count-detail"></span>
     </div>
 
@@ -506,17 +347,27 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
 
 <script>
-// ── Map ───────────────────────────────────────────────────────────────────────
+// ── Brazil bounds ─────────────────────────────────────────────────────────────
+const BRAZIL_BOUNDS = L.latLngBounds(
+  L.latLng(-34.0, -74.0),   // SW
+  L.latLng(5.5,  -28.0)    // NE
+);
+
 const map = L.map('map', {
   center: [-15.7801, -47.9292],
   zoom: 4,
+  minZoom: 4,
+  maxZoom: 18,
+  maxBounds: BRAZIL_BOUNDS,
+  maxBoundsViscosity: 1.0,   // hard lock — cannot pan outside
   zoomControl: true,
   preferCanvas: true
 });
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  maxZoom: 18
+  maxZoom: 18,
+  bounds: BRAZIL_BOUNDS
 }).addTo(map);
 
 // ── Legend ────────────────────────────────────────────────────────────────────
@@ -524,12 +375,18 @@ const legend = L.control({ position: 'bottomright' });
 legend.onAdd = () => {
   const div = L.DomUtil.create('div', 'map-legend');
   div.innerHTML = `
-    <h4>Situação</h4>
+    <h4>Institutos Federais</h4>
     <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div> Inscrições abertas</div>
     <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Edital em breve</div>
     <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Inscrições encerradas</div>
     <div class="legend-item"><div class="legend-dot" style="background:#94a3b8"></div> Concluído (homologado)</div>
     <div class="legend-item"><div class="legend-dot" style="background:#e2e8f0;border:1px solid #aaa"></div> Sem concurso ativo</div>
+    <div class="legend-divider"></div>
+    <h4>Campi</h4>
+    <div class="legend-item"><div class="legend-small-dot" style="background:#22c55e"></div> Campus — abertas</div>
+    <div class="legend-item"><div class="legend-small-dot" style="background:#f59e0b"></div> Campus — em breve</div>
+    <div class="legend-item"><div class="legend-small-dot" style="background:#ef4444"></div> Campus — encerradas</div>
+    <div class="legend-item"><div class="legend-small-dot" style="background:#94a3b8"></div> Campus — concluído</div>
   `;
   return div;
 };
@@ -537,234 +394,232 @@ legend.addTo(map);
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let allConcursos = [];
-let activeFilters = new Set(['Inscrições abertas', 'Edital em breve', 'Inscrições encerradas', 'Concluído', 'Sem concurso']);
+let allCampuses  = [];
+let activeFilters = new Set(['Inscrições abertas','Edital em breve','Inscrições encerradas','Concluído','Sem concurso']);
 let searchQuery = '';
 let markerMap = {};
 let clusterGroup = null;
+let campusLayer = null;
+let showCampuses = true;
 
 const STATUS_COLORS = {
-  'Inscrições abertas':   '#22c55e',
-  'Edital em breve':      '#f59e0b',
-  'Inscrições encerradas':'#ef4444',
-  'Concluído':            '#94a3b8',
-  'Sem concurso':         '#e2e8f0'
+  'Inscrições abertas':    '#22c55e',
+  'Edital em breve':       '#f59e0b',
+  'Inscrições encerradas': '#ef4444',
+  'Concluído':             '#94a3b8',
+  'Sem concurso':          '#e2e8f0'
 };
-
 const BADGE_CLASS = {
-  'Inscrições abertas':   'badge-green',
-  'Edital em breve':      'badge-yellow',
-  'Inscrições encerradas':'badge-red',
-  'Concluído':            'badge-gray',
-  'Sem concurso':         'badge-silver'
+  'Inscrições abertas':    'badge-green',
+  'Edital em breve':       'badge-yellow',
+  'Inscrições encerradas': 'badge-red',
+  'Concluído':             'badge-gray',
+  'Sem concurso':          'badge-silver'
 };
-
 const BADGE_LABEL = {
-  'Inscrições abertas':   'Abertas',
-  'Edital em breve':      'Em breve',
-  'Inscrições encerradas':'Encerradas',
-  'Concluído':            'Concluído',
-  'Sem concurso':         'Sem concurso'
+  'Inscrições abertas':    'Abertas',
+  'Edital em breve':       'Em breve',
+  'Inscrições encerradas': 'Encerradas',
+  'Concluído':             'Concluído',
+  'Sem concurso':          'Sem concurso'
 };
+const STATUS_ORDER = ['Inscrições abertas','Edital em breve','Inscrições encerradas','Concluído','Sem concurso'];
 
 function fmtDate(iso) {
   if (!iso) return null;
-  const d = new Date(iso + 'T12:00:00');
-  return d.toLocaleDateString('pt-BR');
+  return new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR');
 }
 
-// ── Marker icon ───────────────────────────────────────────────────────────────
+// ── IF marker icons ───────────────────────────────────────────────────────────
 function makeIcon(status) {
   const color = STATUS_COLORS[status] || '#94a3b8';
-  const stroke = status === 'Sem concurso' ? '#aab' : '#fff';
-  const strokeW = status === 'Sem concurso' ? '1' : '1.5';
 
   if (status === 'Sem concurso') {
-    // Small circle — less visually prominent
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
-      <circle cx="9" cy="9" r="7" fill="${color}" stroke="${stroke}" stroke-width="1.5"/>
-    </svg>`;
     return L.divIcon({
-      html: svg,
-      className: '',
-      iconSize: [18, 18],
-      iconAnchor: [9, 9],
-      popupAnchor: [0, -10]
+      html: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+        <circle cx="9" cy="9" r="7" fill="${color}" stroke="#aab" stroke-width="1.5"/>
+      </svg>`,
+      className: '', iconSize: [18,18], iconAnchor: [9,9], popupAnchor: [0,-10]
     });
   }
 
   if (status === 'Concluído') {
-    // Pin with a checkmark feel — gray
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="34" viewBox="0 0 26 34">
-      <path d="M13 0C5.82 0 0 5.82 0 13c0 9.75 13 21 13 21S26 22.75 26 13C26 5.82 20.18 0 13 0z"
-            fill="${color}" stroke="${stroke}" stroke-width="${strokeW}"/>
-      <circle cx="13" cy="13" r="5" fill="white" opacity="0.85"/>
-      <path d="M9.5 13 L12 15.5 L16.5 10.5" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`;
     return L.divIcon({
-      html: svg,
-      className: '',
-      iconSize: [26, 34],
-      iconAnchor: [13, 34],
-      popupAnchor: [0, -34]
+      html: `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="34" viewBox="0 0 26 34">
+        <path d="M13 0C5.82 0 0 5.82 0 13c0 9.75 13 21 13 21S26 22.75 26 13C26 5.82 20.18 0 13 0z" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="13" cy="13" r="5" fill="white" opacity="0.85"/>
+        <path d="M9.5 13 L12 15.5 L16.5 10.5" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      className: '', iconSize: [26,34], iconAnchor: [13,34], popupAnchor: [0,-34]
     });
   }
 
-  // Default pin for active statuses
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">
-    <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 22 14 22S28 24.5 28 14C28 6.268 21.732 0 14 0z"
-          fill="${color}" stroke="${stroke}" stroke-width="${strokeW}"/>
-    <circle cx="14" cy="14" r="6" fill="#fff"/>
-  </svg>`;
   return L.divIcon({
-    html: svg,
-    className: '',
-    iconSize: [28, 36],
-    iconAnchor: [14, 36],
-    popupAnchor: [0, -36]
+    html: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">
+      <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 22 14 22S28 24.5 28 14C28 6.268 21.732 0 14 0z" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="14" cy="14" r="6" fill="#fff"/>
+    </svg>`,
+    className: '', iconSize: [28,36], iconAnchor: [14,36], popupAnchor: [0,-36]
   });
 }
 
-// ── Popup ─────────────────────────────────────────────────────────────────────
+// ── Campus circle icon ────────────────────────────────────────────────────────
+function makeCampusIcon(color) {
+  const border = color === '#e2e8f0' ? '#aab' : 'rgba(0,0,0,.35)';
+  return L.divIcon({
+    html: `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+      <circle cx="6" cy="6" r="5" fill="${color}" stroke="${border}" stroke-width="1.2" opacity="0.9"/>
+    </svg>`,
+    className: '', iconSize: [12,12], iconAnchor: [6,6], popupAnchor: [0,-7]
+  });
+}
+
+// ── IF Popup ──────────────────────────────────────────────────────────────────
 function buildPopupHtml(c) {
   const badge = `<span class="badge ${BADGE_CLASS[c.status]}" style="display:inline-block;margin-bottom:8px">${BADGE_LABEL[c.status]}</span>`;
 
   if (c.status === 'Sem concurso') {
-    return `
-      <div class="popup-card">
-        <div class="popup-header">
-          <span class="popup-sigla">${c.instituto}</span>
-          <span class="popup-nome">${c.nomeCompleto}</span>
-        </div>
-        ${badge}
-        <div class="popup-divider"></div>
-        <div class="popup-sem-concurso">
-          Nenhum concurso ativo no momento.<br/>
-          <small>Acompanhe editais futuros.</small>
-        </div>
-        <div class="popup-actions" style="margin-top:10px">
-          <a href="${c.linkEdital}" target="_blank" class="popup-btn popup-btn-gray">
-            Site do IF ↗
-          </a>
-        </div>
-      </div>`;
-  }
-
-  const homologacaoBlock = c.dataHomologacao ? `
-    <div class="popup-homologacao">
-      <span class="icon">✅</span>
-      <div>
-        <div class="label">Homologação</div>
-        <div class="value">${fmtDate(c.dataHomologacao)}</div>
-      </div>
-    </div>` : '';
-
-  const areasHtml = (c.areas || []).slice(0, 4).map(a =>
-    `<span class="area-tag">${a}</span>`
-  ).join('');
-
-  const dataFimHtml = c.dataFim ? fmtDate(c.dataFim) : 'A definir';
-  const vagasHtml = c.vagas ? `${c.vagas} vagas` : 'A definir';
-
-  return `
-    <div class="popup-card">
+    return `<div class="popup-card">
       <div class="popup-header">
         <span class="popup-sigla">${c.instituto}</span>
         <span class="popup-nome">${c.nomeCompleto}</span>
       </div>
       ${badge}
-      ${homologacaoBlock}
       <div class="popup-divider"></div>
-      <div class="popup-grid">
-        <div class="popup-field">
-          <label>Vagas</label>
-          <span>${vagasHtml}</span>
-        </div>
-        <div class="popup-field">
-          <label>Estado</label>
-          <span>${c.estado} — ${c.cidade}</span>
-        </div>
-        <div class="popup-field">
-          <label>Salário</label>
-          <span style="font-size:11px">${c.salario || 'A confirmar'}</span>
-        </div>
-        <div class="popup-field">
-          <label>${c.status === 'Concluído' ? 'Encerrou em' : 'Encerra em'}</label>
-          <span>${dataFimHtml}</span>
-        </div>
-        <div class="popup-field">
-          <label>Regime</label>
-          <span style="font-size:10px">${c.regime}</span>
-        </div>
-        <div class="popup-field">
-          <label>Banca</label>
-          <span style="font-size:11px">${c.banca || 'A definir'}</span>
-        </div>
-      </div>
-      ${areasHtml ? `<div class="popup-areas">${areasHtml}</div>` : ''}
-      <div class="popup-actions">
-        <a href="${c.linkEdital}" target="_blank" class="popup-btn ${c.status === 'Concluído' ? 'popup-btn-gray' : 'popup-btn-primary'}">
-          Ver Edital ↗
-        </a>
+      <div class="popup-sem-concurso">Nenhum concurso ativo no momento.<br/><small>Acompanhe editais futuros.</small></div>
+      <div class="popup-actions" style="margin-top:10px">
+        <a href="${c.linkEdital}" target="_blank" class="popup-btn popup-btn-gray">Site do IF ↗</a>
       </div>
     </div>`;
-}
-
-// ── Card ──────────────────────────────────────────────────────────────────────
-function buildCardHtml(c) {
-  if (c.status === 'Sem concurso') {
-    return `
-      <div class="card" data-id="${c.id}" data-status="${c.status}">
-        <div class="card-header">
-          <span class="card-sigla">${c.instituto}</span>
-          <span class="card-title">${c.nomeCompleto}</span>
-          <span class="badge ${BADGE_CLASS[c.status]}">${BADGE_LABEL[c.status]}</span>
-        </div>
-        <div class="card-meta">
-          <span class="meta-item">📍 ${c.estado} — ${c.cidade}</span>
-        </div>
-      </div>`;
   }
 
-  const homologacaoRow = c.dataHomologacao ? `
-    <div class="meta-homologacao">
-      ✅ Homologado em ${fmtDate(c.dataHomologacao)}
+  const homoBlock = c.dataHomologacao ? `
+    <div class="popup-homologacao">
+      <span class="icon">✅</span>
+      <div><div class="label">Homologação</div><div class="value">${fmtDate(c.dataHomologacao)}</div></div>
     </div>` : '';
 
-  const dataFimRow = c.dataFim
-    ? `<span class="meta-item">📅 ${c.status === 'Concluído' ? 'Encerrou:' : 'Encerra:'} ${fmtDate(c.dataFim)}</span>`
-    : `<span class="meta-item">📅 A definir</span>`;
+  const areasHtml = (c.areas||[]).slice(0,4).map(a=>`<span class="area-tag">${a}</span>`).join('');
 
-  const vagasRow = c.vagas
-    ? `<span class="meta-item">👥 ${c.vagas} vagas</span>`
-    : `<span class="meta-item">👥 A definir</span>`;
+  return `<div class="popup-card">
+    <div class="popup-header">
+      <span class="popup-sigla">${c.instituto}</span>
+      <span class="popup-nome">${c.nomeCompleto}</span>
+    </div>
+    ${badge}
+    ${homoBlock}
+    <div class="popup-divider"></div>
+    <div class="popup-grid">
+      <div class="popup-field"><label>Vagas</label><span>${c.vagas||'A definir'}</span></div>
+      <div class="popup-field"><label>Estado</label><span>${c.estado} — ${c.cidade}</span></div>
+      <div class="popup-field"><label>Salário</label><span style="font-size:10px">${c.salario||'A confirmar'}</span></div>
+      <div class="popup-field"><label>${c.status==='Concluído'?'Encerrou':'Encerra'}</label><span>${c.dataFim?fmtDate(c.dataFim):'A definir'}</span></div>
+      <div class="popup-field"><label>Regime</label><span style="font-size:10px">${c.regime}</span></div>
+      <div class="popup-field"><label>Banca</label><span style="font-size:10px">${c.banca||'A definir'}</span></div>
+    </div>
+    ${areasHtml?`<div class="popup-areas">${areasHtml}</div>`:''}
+    <div class="popup-actions">
+      <a href="${c.linkEdital}" target="_blank" class="popup-btn ${c.status==='Concluído'?'popup-btn-gray':'popup-btn-primary'}">Ver Edital ↗</a>
+    </div>
+  </div>`;
+}
 
-  const areasHtml = (c.areas || []).slice(0, 3).map(a =>
-    `<span class="area-tag">${a}</span>`
-  ).join('') + ((c.areas || []).length > 3 ? `<span class="area-tag">+${c.areas.length - 3}</span>` : '');
+// ── Campus popup ──────────────────────────────────────────────────────────────
+function buildCampusPopup(campus, status) {
+  const color = STATUS_COLORS[status] || '#94a3b8';
+  const label = BADGE_LABEL[status] || status;
+  const bgClass = BADGE_CLASS[status] || 'badge-silver';
+  return `<div class="campus-popup">
+    <div class="campus-popup-header">
+      <span class="campus-popup-sigla">${campus.instituto}</span>
+      <span class="campus-popup-nome">${campus.nome}</span>
+    </div>
+    <div class="campus-popup-meta">📍 ${campus.cidade}, ${campus.estado}</div>
+    <span class="campus-popup-status badge ${bgClass}">${label}</span>
+  </div>`;
+}
 
-  return `
-    <div class="card" data-id="${c.id}" data-status="${c.status}">
+// ── Card HTML ─────────────────────────────────────────────────────────────────
+function buildCardHtml(c) {
+  if (c.status === 'Sem concurso') {
+    return `<div class="card" data-id="${c.id}" data-status="${c.status}">
       <div class="card-header">
         <span class="card-sigla">${c.instituto}</span>
         <span class="card-title">${c.nomeCompleto}</span>
         <span class="badge ${BADGE_CLASS[c.status]}">${BADGE_LABEL[c.status]}</span>
       </div>
-      <div class="card-meta">
-        ${vagasRow}
-        ${dataFimRow}
-        <span class="meta-item">📍 ${c.estado} — ${c.cidade}</span>
-        ${c.salario ? `<span class="meta-item" style="font-size:10px">💰 ${c.salario.split(' - ')[0]}</span>` : ''}
-        ${homologacaoRow}
-      </div>
-      ${areasHtml ? `<div class="card-areas">${areasHtml}</div>` : ''}
-      <div class="card-footer">
-        <a href="${c.linkEdital}" target="_blank" class="btn-edital">Ver edital ↗</a>
-        <span style="font-size:10px;color:var(--text-muted)">${c.banca || ''}</span>
-      </div>
+      <div class="card-meta"><span class="meta-item">📍 ${c.estado} — ${c.cidade}</span></div>
     </div>`;
+  }
+
+  const homoRow = c.dataHomologacao
+    ? `<div class="meta-homologacao">✅ Homologado em ${fmtDate(c.dataHomologacao)}</div>`
+    : '';
+  const areasHtml = (c.areas||[]).slice(0,3).map(a=>`<span class="area-tag">${a}</span>`).join('')
+    + ((c.areas||[]).length>3 ? `<span class="area-tag">+${c.areas.length-3}</span>` : '');
+
+  return `<div class="card" data-id="${c.id}" data-status="${c.status}">
+    <div class="card-header">
+      <span class="card-sigla">${c.instituto}</span>
+      <span class="card-title">${c.nomeCompleto}</span>
+      <span class="badge ${BADGE_CLASS[c.status]}">${BADGE_LABEL[c.status]}</span>
+    </div>
+    <div class="card-meta">
+      <span class="meta-item">👥 ${c.vagas||'A definir'}</span>
+      <span class="meta-item">📅 ${c.dataFim?fmtDate(c.dataFim):'A definir'}</span>
+      <span class="meta-item">📍 ${c.estado} — ${c.cidade}</span>
+      ${c.salario?`<span class="meta-item" style="font-size:10px">💰 ${c.salario.split(' - ')[0]}</span>`:''}
+      ${homoRow}
+    </div>
+    ${areasHtml?`<div class="card-areas">${areasHtml}</div>`:''}
+    <div class="card-footer">
+      <a href="${c.linkEdital}" target="_blank" class="btn-edital">Ver edital ↗</a>
+      <span style="font-size:10px;color:var(--text-muted)">${c.banca||''}</span>
+    </div>
+  </div>`;
 }
 
-// ── Filter & render ───────────────────────────────────────────────────────────
+// ── Build status index for campus lookup ──────────────────────────────────────
+function buildStatusIndex(concursos) {
+  const idx = {};
+  for (const c of concursos) idx[c.instituto] = c.status;
+  return idx;
+}
+
+// ── Render campus layer ───────────────────────────────────────────────────────
+function renderCampuses(statusIndex) {
+  if (campusLayer) { map.removeLayer(campusLayer); campusLayer = null; }
+  if (!showCampuses || allCampuses.length === 0) {
+    document.getElementById('count-campuses').textContent = '0';
+    return;
+  }
+
+  campusLayer = L.layerGroup();
+  let count = 0;
+
+  for (const campus of allCampuses) {
+    if (!campus.lat || !campus.lng) continue;
+
+    const status = statusIndex[campus.instituto] || 'Sem concurso';
+    // Only show campuses whose IF status is in active filters
+    if (!activeFilters.has(status)) continue;
+
+    const color = STATUS_COLORS[status] || '#94a3b8';
+    const marker = L.marker([campus.lat, campus.lng], {
+      icon: makeCampusIcon(color),
+      zIndexOffset: -100   // render below IF pins
+    });
+
+    marker.bindPopup(buildCampusPopup(campus, status), { maxWidth: 240 });
+    campusLayer.addLayer(marker);
+    count++;
+  }
+
+  campusLayer.addTo(map);
+  document.getElementById('count-campuses').textContent = count;
+}
+
+// ── Main render ───────────────────────────────────────────────────────────────
 function getFiltered() {
   return allConcursos.filter(c => {
     if (!activeFilters.has(c.status)) return false;
@@ -775,16 +630,14 @@ function getFiltered() {
       c.nomeCompleto.toLowerCase().includes(q) ||
       c.estado.toLowerCase().includes(q) ||
       c.cidade.toLowerCase().includes(q) ||
-      (c.areas || []).some(a => a.toLowerCase().includes(q)) ||
-      (c.banca || '').toLowerCase().includes(q)
+      (c.areas||[]).some(a => a.toLowerCase().includes(q)) ||
+      (c.banca||'').toLowerCase().includes(q)
     );
   });
 }
 
-const STATUS_ORDER = ['Inscrições abertas', 'Edital em breve', 'Inscrições encerradas', 'Concluído', 'Sem concurso'];
-
 function render() {
-  const filtered = getFiltered().sort((a, b) =>
+  const filtered = getFiltered().sort((a,b) =>
     (STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status)) ||
     a.nomeCompleto.localeCompare(b.nomeCompleto)
   );
@@ -792,14 +645,14 @@ function render() {
   // Stats
   document.getElementById('count-visible').textContent = filtered.length;
   const counts = {};
-  STATUS_ORDER.forEach(s => { counts[s] = filtered.filter(c => c.status === s).length; });
+  STATUS_ORDER.forEach(s => { counts[s] = filtered.filter(c=>c.status===s).length; });
   document.getElementById('count-detail').textContent =
     `🟢${counts['Inscrições abertas']} 🟡${counts['Edital em breve']} 🔴${counts['Inscrições encerradas']} ⚫${counts['Concluído']} ○${counts['Sem concurso']}`;
 
   // Cards
   const list = document.getElementById('card-list');
   if (filtered.length === 0) {
-    list.innerHTML = '<div class="no-results">Nenhum IF encontrado.<br/>Ajuste os filtros ou a busca.</div>';
+    list.innerHTML = '<div class="no-results">Nenhum IF encontrado.</div>';
   } else {
     list.innerHTML = filtered.map(buildCardHtml).join('');
     list.querySelectorAll('.card').forEach(card => {
@@ -817,18 +670,16 @@ function render() {
     });
   }
 
-  // Map markers
+  // IF markers cluster
   if (clusterGroup) map.removeLayer(clusterGroup);
   clusterGroup = L.markerClusterGroup({
     showCoverageOnHover: false,
     maxClusterRadius: 50,
     iconCreateFunction(cluster) {
-      const count = cluster.getChildCount();
+      const n = cluster.getChildCount();
       return L.divIcon({
-        html: `<div style="background:rgba(30,58,95,.72);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)">${count}</div>`,
-        className: '',
-        iconSize: [36, 36],
-        iconAnchor: [18, 18]
+        html: `<div style="background:rgba(30,58,95,.72);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)">${n}</div>`,
+        className: '', iconSize: [36,36], iconAnchor: [18,18]
       });
     }
   });
@@ -836,7 +687,7 @@ function render() {
   markerMap = {};
   filtered.forEach(c => {
     const marker = L.marker([c.lat, c.lng], { icon: makeIcon(c.status) });
-    marker.bindPopup(buildPopupHtml(c), { maxWidth: 300 });
+    marker.bindPopup(buildPopupHtml(c), { maxWidth: 280 });
     marker.on('click', () => {
       const cardEl = list.querySelector(`[data-id="${c.id}"]`);
       if (cardEl) {
@@ -848,21 +699,19 @@ function render() {
     clusterGroup.addLayer(marker);
     markerMap[c.id] = marker;
   });
-
   map.addLayer(clusterGroup);
+
+  // Campus dots
+  const statusIndex = buildStatusIndex(allConcursos);
+  renderCampuses(statusIndex);
 }
 
 // ── Events ────────────────────────────────────────────────────────────────────
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    const status = btn.dataset.status;
-    if (activeFilters.has(status)) {
-      activeFilters.delete(status);
-      btn.classList.remove('active');
-    } else {
-      activeFilters.add(status);
-      btn.classList.add('active');
-    }
+    const s = btn.dataset.status;
+    activeFilters.has(s) ? activeFilters.delete(s) : activeFilters.add(s);
+    btn.classList.toggle('active');
     render();
   });
 });
@@ -872,24 +721,39 @@ document.getElementById('search-input').addEventListener('input', e => {
   render();
 });
 
+document.getElementById('toggle-campuses-btn').addEventListener('click', () => {
+  showCampuses = !showCampuses;
+  document.getElementById('toggle-campuses-btn').classList.toggle('active', showCampuses);
+  const statusIndex = buildStatusIndex(allConcursos);
+  renderCampuses(statusIndex);
+});
+// Default: show campuses active
+document.getElementById('toggle-campuses-btn').classList.add('active');
+
 // ── Load data ─────────────────────────────────────────────────────────────────
 async function loadData() {
   try {
-    const res = await fetch('/api/concursos');
-    const json = await res.json();
-    allConcursos = json.data || [];
+    const [concRes, campRes] = await Promise.all([
+      fetch('/api/concursos'),
+      fetch('/api/campuses')
+    ]);
 
-    if (json.lastUpdate) {
-      const d = new Date(json.lastUpdate);
-      document.getElementById('last-update').textContent =
-        `Atualizado: ${d.toLocaleString('pt-BR')}`;
+    const concJson = await concRes.json();
+    const campJson = await campRes.json();
+
+    allConcursos = concJson.data || [];
+    allCampuses  = campJson.data || [];
+
+    if (concJson.lastUpdate) {
+      const d = new Date(concJson.lastUpdate);
+      document.getElementById('last-update').textContent = `Atualizado: ${d.toLocaleString('pt-BR')}`;
     }
 
     render();
   } catch (err) {
     console.error('Erro ao carregar dados:', err);
     document.getElementById('card-list').innerHTML =
-      '<div class="no-results">Erro ao carregar dados.<br/>Tente recarregar a página.</div>';
+      '<div class="no-results">Erro ao carregar dados.<br/>Tente recarregar.</div>';
   } finally {
     document.getElementById('loading').style.display = 'none';
   }
