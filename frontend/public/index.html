@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa de Concursos - Institutos Federais | Professor</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- MarkerCluster CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --green-light: #dcfce7;
+      --yellow-light: #fef3c7;
+      --red-light: #fee2e2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --primary: #1e3a5f;
+      --primary-light: #2563eb;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 0 20px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+      z-index: 1000;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-brand .logo {
+      width: 32px;
+      height: 32px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .header-brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .header-brand span {
+      font-size: 12px;
+      opacity: .7;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      opacity: .85;
+    }
+
+    #last-update { font-size: 11px; opacity: .6; }
+
+    /* ── Layout ── */
+    .app-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ── */
+    #sidebar {
+      width: 340px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Filters ── */
+    .filters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+
+    .filter-btn .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .filter-btn[data-status="Inscrições abertas"] .dot { background: var(--green); }
+    .filter-btn[data-status="Edital em breve"] .dot { background: var(--yellow); }
+    .filter-btn[data-status="Inscrições encerradas"] .dot { background: var(--red); }
+
+    .filter-btn.active[data-status="Inscrições abertas"] {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: #15803d;
+    }
+    .filter-btn.active[data-status="Edital em breve"] {
+      background: var(--yellow-light);
+      border-color: var(--yellow);
+      color: #92400e;
+    }
+    .filter-btn.active[data-status="Inscrições encerradas"] {
+      background: var(--red-light);
+      border-color: var(--red);
+      color: #991b1b;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .search-input:focus { border-color: var(--primary-light); }
+
+    /* ── Card List ── */
+    .stats-bar {
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats-bar strong { color: var(--text); }
+
+    #card-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all .15s;
+      border-left-width: 4px;
+    }
+
+    .card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.08); transform: translateY(-1px); }
+
+    .card.active { box-shadow: 0 0 0 2px var(--primary-light); }
+
+    .card[data-status="Inscrições abertas"] { border-left-color: var(--green); }
+    .card[data-status="Edital em breve"] { border-left-color: var(--yellow); }
+    .card[data-status="Inscrições encerradas"] { border-left-color: var(--red); }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-sigla {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      background: #e0e7ff;
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-light); color: #15803d; }
+    .badge-yellow { background: var(--yellow-light); color: #92400e; }
+    .badge-red { background: var(--red-light); color: #991b1b; }
+
+    .card-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-item .icon { font-size: 12px; }
+
+    .card-areas {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .area-tag {
+      font-size: 10px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-footer {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-edital {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-edital:hover { text-decoration: underline; }
+
+    .no-results {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ── Map ── */
+    #map {
+      flex: 1;
+      z-index: 1;
+    }
+
+    /* ── Leaflet Popup ── */
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,.18) !important;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+
+    .leaflet-popup-content {
+      margin: 0 !important;
+      width: 280px !important;
+    }
+
+    .popup-card {
+      padding: 16px;
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .popup-sigla {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: #e0e7ff;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .popup-nome {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .popup-divider { height: 1px; background: var(--border); margin: 10px 0; }
+
+    .popup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .popup-field label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .popup-field span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .popup-areas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .popup-areas .area-tag { font-size: 10px; }
+
+    .popup-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .popup-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity .15s;
+    }
+    .popup-btn:hover { opacity: .85; }
+    .popup-btn-primary { background: var(--primary); color: #fff; }
+    .popup-btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+
+    /* ── Map Legend ── */
+    .map-legend {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 11px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+
+    .map-legend h4 {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(0,0,0,.15);
+    }
+
+    /* ── Cluster override ── */
+    .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
+      background-color: rgba(30, 58, 95, .15) !important;
+    }
+    .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div {
+      background-color: rgba(30, 58, 95, .65) !important;
+      color: #fff !important;
+      font-weight: 700 !important;
+    }
+
+    /* ── Loading ── */
+    #loading {
+      position: absolute;
+      top: 56px;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(248,250,252,.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(2px);
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary-light);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #loading p { font-size: 14px; color: var(--text-muted); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      #sidebar { width: 100%; height: 45vh; border-right: none; border-bottom: 1px solid var(--border); }
+      .app-body { flex-direction: column; }
+      #map { height: 55vh; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <div class="logo">🗺️</div>
+    <div>
+      <h1>Mapa de Concursos — Institutos Federais</h1>
+      <span>Cargo: Professor do Ensino Básico, Técnico e Tecnológico (EBTT)</span>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span id="last-update">Carregando...</span>
+  </div>
+</header>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <p>Carregando concursos...</p>
+</div>
+
+<div class="app-body">
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <div class="filters">
+        <div class="filter-row">
+          <button class="filter-btn active" data-status="Inscrições abertas">
+            <span class="dot"></span> Abertas
+          </button>
+          <button class="filter-btn active" data-status="Edital em breve">
+            <span class="dot"></span> Em breve
+          </button>
+          <button class="filter-btn active" data-status="Inscrições encerradas">
+            <span class="dot"></span> Encerradas
+          </button>
+        </div>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscar por IF, estado ou área..."
+        />
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <span><strong id="count-visible">0</strong> concursos exibidos</span>
+      <span id="count-detail"></span>
+    </div>
+
+    <div id="card-list"></div>
+  </div>
+
+  <div id="map"></div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+
+<script>
+// ── Map init ──────────────────────────────────────────────────────────────────
+const map = L.map('map', {
+  center: [-15.7801, -47.9292],
+  zoom: 4,
+  zoomControl: true,
+  preferCanvas: true
+});
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 18
+}).addTo(map);
+
+// ── Legend ────────────────────────────────────────────────────────────────────
+const legend = L.control({ position: 'bottomright' });
+legend.onAdd = () => {
+  const div = L.DomUtil.create('div', 'map-legend');
+  div.innerHTML = `
+    <h4>Situação</h4>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div> Inscrições abertas</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Edital em breve</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Inscrições encerradas</div>
+  `;
+  return div;
+};
+legend.addTo(map);
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let allConcursos = [];
+let activeFilters = new Set(['Inscrições abertas', 'Edital em breve', 'Inscrições encerradas']);
+let searchQuery = '';
+let markerMap = {};
+let clusterGroup = null;
+
+const STATUS_COLORS = {
+  'Inscrições abertas': '#22c55e',
+  'Edital em breve': '#f59e0b',
+  'Inscrições encerradas': '#ef4444'
+};
+
+const BADGE_CLASS = {
+  'Inscrições abertas': 'badge-green',
+  'Edital em breve': 'badge-yellow',
+  'Inscrições encerradas': 'badge-red'
+};
+
+// ── Marker builder ────────────────────────────────────────────────────────────
+function makeIcon(status) {
+  const color = STATUS_COLORS[status] || '#64748b';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">
+    <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 22 14 22S28 24.5 28 14C28 6.268 21.732 0 14 0z"
+          fill="${color}" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="14" cy="14" r="6" fill="#fff"/>
+  </svg>`;
+  return L.divIcon({
+    html: svg,
+    className: '',
+    iconSize: [28, 36],
+    iconAnchor: [14, 36],
+    popupAnchor: [0, -36]
+  });
+}
+
+// ── Popup HTML ────────────────────────────────────────────────────────────────
+function buildPopupHtml(c) {
+  const color = STATUS_COLORS[c.status] || '#64748b';
+  const areasHtml = (c.areas || []).slice(0, 4).map(a =>
+    `<span class="area-tag">${a}</span>`
+  ).join('');
+
+  const dataFimHtml = c.dataFim
+    ? new Date(c.dataFim).toLocaleDateString('pt-BR')
+    : 'A definir';
+
+  const vagasHtml = c.vagas ? `${c.vagas} vagas` : 'A definir';
+
+  return `
+    <div class="popup-card">
+      <div class="popup-header">
+        <span class="popup-sigla">${c.instituto}</span>
+        <span class="popup-nome">${c.nomeCompleto}</span>
+      </div>
+      <span class="badge ${BADGE_CLASS[c.status]}" style="display:inline-block;margin-bottom:8px">
+        ${c.status}
+      </span>
+      <div class="popup-divider"></div>
+      <div class="popup-grid">
+        <div class="popup-field">
+          <label>Vagas</label>
+          <span>${vagasHtml}</span>
+        </div>
+        <div class="popup-field">
+          <label>Estado</label>
+          <span>${c.estado} — ${c.cidade}</span>
+        </div>
+        <div class="popup-field">
+          <label>Salário</label>
+          <span style="font-size:11px">${c.salario}</span>
+        </div>
+        <div class="popup-field">
+          <label>Encerra em</label>
+          <span>${dataFimHtml}</span>
+        </div>
+        <div class="popup-field">
+          <label>Regime</label>
+          <span style="font-size:10px">${c.regime}</span>
+        </div>
+        <div class="popup-field">
+          <label>Banca</label>
+          <span style="font-size:11px">${c.banca || 'A definir'}</span>
+        </div>
+      </div>
+      ${areasHtml ? `<div class="popup-areas">${areasHtml}</div>` : ''}
+      <div class="popup-actions">
+        <a href="${c.linkEdital}" target="_blank" class="popup-btn popup-btn-primary">
+          Ver Edital ↗
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+// ── Card HTML ─────────────────────────────────────────────────────────────────
+function buildCardHtml(c) {
+  const dataFimHtml = c.dataFim
+    ? `<span class="meta-item"><span class="icon">📅</span> ${new Date(c.dataFim).toLocaleDateString('pt-BR')}</span>`
+    : `<span class="meta-item"><span class="icon">📅</span> A definir</span>`;
+
+  const vagasHtml = c.vagas
+    ? `<span class="meta-item"><span class="icon">👥</span> ${c.vagas} vagas</span>`
+    : `<span class="meta-item"><span class="icon">👥</span> A definir</span>`;
+
+  const areasHtml = (c.areas || []).slice(0, 3).map(a =>
+    `<span class="area-tag">${a}</span>`
+  ).join('') + ((c.areas || []).length > 3 ? `<span class="area-tag">+${c.areas.length - 3}</span>` : '');
+
+  return `
+    <div class="card" data-id="${c.id}" data-status="${c.status}">
+      <div class="card-header">
+        <span class="card-sigla">${c.instituto}</span>
+        <span class="card-title">${c.nomeCompleto}</span>
+        <span class="badge ${BADGE_CLASS[c.status]}">${c.status === 'Inscrições abertas' ? 'Abertas' : c.status === 'Edital em breve' ? 'Em breve' : 'Encerradas'}</span>
+      </div>
+      <div class="card-meta">
+        ${vagasHtml}
+        ${dataFimHtml}
+        <span class="meta-item"><span class="icon">📍</span> ${c.estado} — ${c.cidade}</span>
+        <span class="meta-item"><span class="icon">💰</span> <span style="font-size:10px">${c.salario.split(' - ')[0]}</span></span>
+      </div>
+      ${areasHtml ? `<div class="card-areas">${areasHtml}</div>` : ''}
+      <div class="card-footer">
+        <a href="${c.linkEdital}" target="_blank" class="btn-edital">Ver edital ↗</a>
+        <span style="font-size:10px;color:var(--text-muted)">${c.banca || ''}</span>
+      </div>
+    </div>
+  `;
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function getFiltered() {
+  return allConcursos.filter(c => {
+    if (!activeFilters.has(c.status)) return false;
+    if (!searchQuery) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      c.instituto.toLowerCase().includes(q) ||
+      c.nomeCompleto.toLowerCase().includes(q) ||
+      c.estado.toLowerCase().includes(q) ||
+      c.cidade.toLowerCase().includes(q) ||
+      (c.areas || []).some(a => a.toLowerCase().includes(q)) ||
+      (c.banca || '').toLowerCase().includes(q)
+    );
+  });
+}
+
+function render() {
+  const filtered = getFiltered();
+
+  // Update stats bar
+  document.getElementById('count-visible').textContent = filtered.length;
+  const abertas = filtered.filter(c => c.status === 'Inscrições abertas').length;
+  const emBreve = filtered.filter(c => c.status === 'Edital em breve').length;
+  const enc = filtered.filter(c => c.status === 'Inscrições encerradas').length;
+  document.getElementById('count-detail').textContent =
+    `🟢 ${abertas}  🟡 ${emBreve}  🔴 ${enc}`;
+
+  // Card list
+  const list = document.getElementById('card-list');
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="no-results">Nenhum concurso encontrado.<br/>Ajuste os filtros ou a busca.</div>';
+  } else {
+    list.innerHTML = filtered.map(buildCardHtml).join('');
+    list.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.id;
+        const concurso = allConcursos.find(c => c.id === id);
+        if (!concurso) return;
+        // highlight card
+        list.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        // fly to marker
+        const marker = markerMap[id];
+        if (marker) {
+          clusterGroup.zoomToShowLayer(marker, () => {
+            marker.openPopup();
+          });
+          map.setView([concurso.lat, concurso.lng], 10, { animate: true });
+        }
+      });
+    });
+  }
+
+  // Map markers
+  if (clusterGroup) map.removeLayer(clusterGroup);
+  clusterGroup = L.markerClusterGroup({
+    showCoverageOnHover: false,
+    maxClusterRadius: 60,
+    iconCreateFunction(cluster) {
+      const count = cluster.getChildCount();
+      return L.divIcon({
+        html: `<div style="background:rgba(30,58,95,.7);color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)">${count}</div>`,
+        className: '',
+        iconSize: [38, 38],
+        iconAnchor: [19, 19]
+      });
+    }
+  });
+
+  markerMap = {};
+  filtered.forEach(c => {
+    const marker = L.marker([c.lat, c.lng], { icon: makeIcon(c.status) });
+    marker.bindPopup(buildPopupHtml(c), { maxWidth: 300 });
+    marker.on('click', () => {
+      // Highlight corresponding card
+      const cardEl = list.querySelector(`[data-id="${c.id}"]`);
+      if (cardEl) {
+        list.querySelectorAll('.card').forEach(x => x.classList.remove('active'));
+        cardEl.classList.add('active');
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+    clusterGroup.addLayer(marker);
+    markerMap[c.id] = marker;
+  });
+
+  map.addLayer(clusterGroup);
+}
+
+// ── Filters ───────────────────────────────────────────────────────────────────
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const status = btn.dataset.status;
+    if (activeFilters.has(status)) {
+      activeFilters.delete(status);
+      btn.classList.remove('active');
+    } else {
+      activeFilters.add(status);
+      btn.classList.add('active');
+    }
+    render();
+  });
+});
+
+document.getElementById('search-input').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  render();
+});
+
+// ── Fetch data ────────────────────────────────────────────────────────────────
+async function loadData() {
+  try {
+    const res = await fetch('/api/concursos');
+    const json = await res.json();
+    allConcursos = json.data || [];
+
+    if (json.lastUpdate) {
+      const d = new Date(json.lastUpdate);
+      document.getElementById('last-update').textContent =
+        `Atualizado: ${d.toLocaleString('pt-BR')}`;
+    }
+
+    render();
+  } catch (err) {
+    console.error('Erro ao carregar dados:', err);
+    document.getElementById('card-list').innerHTML =
+      '<div class="no-results">Erro ao carregar dados.<br/>Tente recarregar a página.</div>';
+  } finally {
+    document.getElementById('loading').style.display = 'none';
+  }
+}
+
+loadData();
+
+// Auto-refresh a cada 30 minutos
+setInterval(loadData, 30 * 60 * 1000);
+</script>
+
+</body>
+</html>
