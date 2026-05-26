@@ -11,6 +11,14 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3000
+      # Copie .env.example para .env e preencha as variáveis abaixo:
+      - ALERT_EMAIL_TO=${ALERT_EMAIL_TO:-}
+      - CRON_SCHEDULE=${CRON_SCHEDULE:-0 8 * * *}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_SECURE=${SMTP_SECURE:-false}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
     volumes:
       - ./frontend/public:/app/../frontend/public:ro
     restart: unless-stopped
